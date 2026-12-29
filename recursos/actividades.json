@@ -1,0 +1,74 @@
+[
+    {
+        "id": 1,
+        "titulo": "Jazz en la plaza",
+        "fecha": "2027-03-12",
+        "hora": "20:00",
+        "municipio": "Castellón",
+        "lugar": "Plaza Mayor",
+        "precio": 12,
+        "aforo": 10,
+        "descripcion": "Un cuarteto de saxo, piano, contrabajo y batería abre la temporada al aire libre. El concierto dura 75 minutos con un breve descanso.",
+        "imagen": "imagenes/actividades/jazz.jpg"
+    },
+    {
+        "id": 2,
+        "titulo": "La última función",
+        "fecha": "2027-03-13",
+        "hora": "19:30",
+        "municipio": "Castellón",
+        "lugar": "Teatre Principal",
+        "precio": 15,
+        "aforo": 25,
+        "descripcion": "Una bailarina se queda sola en el teatro la noche antes de su cierre. Una historia contada a través de la danza y la música en directo.",
+        "imagen": "imagenes/actividades/teatro.jpg"
+    },
+    {
+        "id": 3,
+        "titulo": "Del barro al torno",
+        "fecha": "2027-03-13",
+        "hora": "11:00",
+        "municipio": "Onda",
+        "lugar": "Taller La Terra",
+        "precio": 8,
+        "aforo": 12,
+        "descripcion": "Aprende a centrar el barro y modela tu primer cuenco en el torno. Incluye materiales y cocción de la pieza. No hace falta experiencia.",
+        "imagen": "imagenes/actividades/ceramica.jpg"
+    },
+    {
+        "id": 4,
+        "titulo": "Cine bajo las estrellas",
+        "fecha": "2027-06-18",
+        "hora": "22:00",
+        "municipio": "Benicàssim",
+        "lugar": "Paseo marítimo",
+        "precio": 0,
+        "aforo": 75,
+        "descripcion": "Sesión de cortos mediterráneos junto al mar. Las sillas se asignan por orden de llegada. Reserva tu entrada gratuita para acceder al recinto.",
+        "imagen": "imagenes/actividades/cine.jpg"
+    },
+    {
+        "id": 5,
+        "titulo": "La costa en fotos",
+        "fecha": "2027-06-19",
+        "hora": "10:00",
+        "municipio": "Oropesa del Mar",
+        "lugar": "Faro",
+        "precio": 5,
+        "aforo": 0,
+        "descripcion": "Paseo fotográfico por el litoral. Practicaremos encuadre y luz natural con la cámara o el móvil. El grupo sale de la explanada del faro.",
+        "imagen": "imagenes/actividades/fotografia.jpg"
+    },
+    {
+        "id": 6,
+        "titulo": "Indie al puerto",
+        "fecha": "2027-07-02",
+        "hora": "21:30",
+        "municipio": "Castellón",
+        "lugar": "Grau de Castelló",
+        "precio": 18,
+        "aforo": 80,
+        "descripcion": "Tres grupos locales se turnan en el escenario del puerto para presentar sus nuevos temas. Apertura de puertas a las 21:00.",
+        "imagen": "imagenes/actividades/musica.jpg"
+    }
+]

@@ -1,0 +1,79 @@
+# Planify
+
+Agenda cultural de Castellón. Proyecto de Tecnologías Web de la UJI, curso 2026/2027. Todas las actividades, cuentas y compras son ficticias.
+
+## Cómo probarlo
+
+Descomprime el ZIP. Entra en la carpeta que contiene `portal.php` y abre una terminal. Necesitas PHP 8. No hace falta instalar ninguna librería ni configurar una base de datos.
+
+```bash
+php -S 127.0.0.1:8000 servidor.php
+```
+
+Abre [Planify en local](http://127.0.0.1:8000/portal.php). Para parar el servidor pulsa Ctrl+C. Usa el comando completo para que los JSON privados no se puedan abrir desde el navegador.
+
+| Papel | Correo | Clave |
+| --- | --- | --- |
+| Visitante | Sin iniciar sesión | |
+| Usuario | usuario@planify.test | planify123 |
+| Administrador | admin@planify.test | planify123 |
+
+La demo está pensada para un ordenador y un servidor local. Usa solo datos inventados. Si quieres repetir las pruebas desde cero, abre otra copia del ZIP. Si alguna fecha de ejemplo ya ha pasado, crea un evento futuro desde la cuenta de administración.
+
+## Reparto propuesto
+
+Cada integrante necesita un formulario y un listado. Conviene que cada uno sepa seguir los datos de su parte desde la pantalla hasta el archivo que se consulta o se modifica.
+
+| Persona | Formulario y listado en paginas/ | Qué explicar en la defensa |
+| --- | --- | --- |
+| Iza | `formularioActividad.php` y `gestionarActividades.php` | Cómo se valida el alta, se asigna un ID y se añade la actividad al JSON. También la galería. |
+| Berto | `actividades.php` contiene el formulario de búsqueda y el listado de resultados | Cómo se filtran los datos en `js/actividades.js`, se abre `detalleActividad.php` por ID y se cargan las noticias. |
+| Sebas | `registro.php` y `listarUsuarios.php` | Quién puede consultar usuarios, cómo funciona `login.php` y qué guarda `personalizar.php`. |
+| Sergio | `comprar.php` y `misEntradas.php` | De dónde salen el precio, el usuario y las plazas disponibles. También el juego de `juego.php`. |
+
+## Una demostración entre los cuatro
+
+1. **Iza** entra como administradora y pulsa Gestionar y Nueva actividad. Crea «Concierto UJI» en «Aula Magna», con fecha futura, 10 plazas y precio de 12 €. Comprueba que aparece en el listado. La gestión de esta versión se limita a registrar y listar.
+2. **Berto** cierra sesión y busca «Aula Magna» en Actividades. Prueba también una fecha que no coincida. Los dos filtros son opcionales. Si están rellenos, tienen que cumplirse los dos. La búsqueda ignora mayúsculas y distingue tildes.
+3. **Sebas** registra una cuenta de prueba e inicia sesión. Intenta abrir `portal.php?action=listarUsuarios`. PHP debe denegar el acceso aunque se escriba la dirección a mano. En Preferencias, cambia el tamaño de letra y navega a otra página.
+4. **Sergio** compra dos entradas del concierto. Deben aparecer 24 € en Mis entradas y quedar ocho plazas en la ficha. Recarga el historial y comprueba que la compra no se ha repetido. Entra con otra cuenta y comprueba que no ve esas entradas.
+
+Para una prueba de compra rápida se puede usar «Jazz en la plaza» con los datos iniciales. También hay una actividad gratuita y otra agotada.
+
+## Cómo está hecho y por qué
+
+### PHP y páginas comunes
+
+- `servidor.php` deja pasar la web, la API, las imágenes, los estilos y los scripts. Si nos piden directamente un JSON privado devuelve un error.
+- `portal.php` lee la acción de la URL y comprueba que la página existe y que el rol puede verla. Por ejemplo, en `portal.php?action=detalleActividad&id=1`, la acción elige la página y el ID elige la actividad.
+- Los archivos de `partials/` son `header.php`, `menu.php`, `aside.php` y `footer.php`. Se incluyen desde PHP para evitar repetir el mismo HTML en todas las páginas. El menú varía según el rol.
+- `paginas/home.php` contiene la galería. Desde el pie se accede a `quienesSomos.php`, `politicaLegal.php` y `cookies.php`. En `css/estilo.css` usamos Grid, Flexbox y reglas para pantallas pequeñas.
+- `acciones.php` procesa los formularios POST. El registro siempre crea un usuario normal. La contraseña se guarda con `password_hash` y se comprueba con `password_verify`. En la sesión guardamos el identificador, nombre y rol.
+- `funciones.php` reúne operaciones que se repiten. Por ejemplo, `leer` convierte un JSON en un array, `buscar` recorre ese array por ID y `h` permite mostrar un texto sin que el navegador lo interprete como HTML.
+
+### Qué se guarda
+
+En `recursos/` hay cuatro listas. `usuarios.json` guarda las cuentas y la preferencia de suscripción. `actividades.json` guarda los eventos y su aforo. `compras.json` relaciona cada usuario con una actividad y una cantidad. `noticias.json` contiene el texto del lateral. El archivo `.htaccess` añade una restricción de acceso si se usa Apache compatible. El servidor local del comando inicial utiliza `servidor.php`.
+
+**¿Por qué no se modifica el aforo al comprar?** El aforo indica cuánta gente cabe. Para saber cuántas plazas quedan, recorremos las compras de esa actividad y restamos las entradas vendidas. Así cada venta se guarda en un único fichero.
+
+**¿Qué evita que se guarde un total inventado?** `js/compras.js` calcula una vista previa. Al confirmar, PHP toma el precio del evento, la identidad de la sesión y la cantidad del formulario. Comprueba las plazas y guarda la compra. Después redirige al historial para que recargar no vuelva a enviar el formulario.
+
+### JavaScript y asincronía
+
+- `apiPortal.php` devuelve únicamente noticias o actividades en JSON. En `js/portal.js`, Fetch espera esos datos sin recargar la página. Las noticias se añaden al lateral y la galería cambia de imagen cada cinco segundos. Se puede pausar.
+- `js/actividades.js` evita la recarga al enviar el buscador, recorre la lista y crea una tarjeta por coincidencia. Una lista vacía se distingue de un error al cargar los datos.
+- `js/personalizar.js` guarda el tamaño de letra en localStorage con una clave por usuario. El navegador recuerda el tamaño. El servidor recuerda la suscripción simulada. No se envían correos.
+- `js/juego.js` dibuja tres taquillas en Canvas. Se muestra la entrada un segundo y luego se oculta. La posición horizontal del clic indica la taquilla elegida. También sirven las teclas 1, 2 y 3. En cinco rondas se suma un punto por cada acierto.
+
+### Detalles que conviene saber explicar
+
+El B1 trata las excepciones. El B2 separa la plantilla de la página. El B3 trabaja con sesiones, roles y datos en JSON. El B4 utiliza Canvas, eventos y preferencias por usuario. El B5 carga datos con Fetch y modifica el DOM.
+
+Hay decisiones de implementación que conviene repasar aparte. El token es un valor aleatorio de la sesión que acompaña al formulario y que PHP comprueba antes de aceptar cambios. Al guardar se escribe primero un fichero temporal. Si la escritura se completa, se sustituye el original. Son precauciones para la demo, no funcionalidades nuevas para el usuario.
+
+## Antes de entregar
+
+Repetid la demostración, probad un correo duplicado y una compra sin plazas, y comprobad el teclado y la vista móvil. Guardad los resultados y los informes de validación de vuestra versión. Documentad el reparto real, las fuentes y las consultas a ChatGPT, incluida la ayuda con el código, el logo y las imágenes.
+
+El ZIP contiene el portal. Queda preparar la memoria PDF de hasta diez páginas con portada, diseño, prototipos, implementación y evaluación. La bibliografía y los anexos van aparte. Después de entregar el PDF y el ZIP, hay que pedir cita para la defensa en grupo.
