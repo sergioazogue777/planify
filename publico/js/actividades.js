@@ -10,7 +10,7 @@ function crearTarjeta(a) {
     imagen.src = a.imagen;
     imagen.alt = ''; // El propio enlace ya incluye el título.
     const fecha = document.createElement('span');
-    fecha.textContent = fechaCorta(a.fecha) + ' · ' + a.hora + ' h';
+    fecha.textContent = fechaCorta(a.fecha) + ' a las ' + a.hora;
     const titulo = document.createElement('h2');
     titulo.textContent = a.titulo;
     const lugar = document.createElement('span');

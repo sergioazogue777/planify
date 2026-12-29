@@ -27,14 +27,14 @@ Cada integrante necesita un formulario y un listado. Conviene que cada uno sepa 
 
 | Persona | Formulario y listado en paginas/ | Qué explicar en la defensa |
 | --- | --- | --- |
-| Iza | `formularioActividad.php` y `gestionarActividades.php` | Cómo se valida el alta, se asigna un ID y se añade la actividad al JSON. También la galería. |
+| Izabela | `formularioActividad.php` y `gestionarActividades.php` | Cómo se valida el alta, se asigna un ID y se añade la actividad al JSON. También la galería. |
 | Berto | `actividades.php` contiene el formulario de búsqueda y el listado de resultados | Cómo se filtran los datos en `publico/js/actividades.js`, se abre `detalleActividad.php` por ID y se cargan las noticias. |
 | Sebas | `registro.php` y `listarUsuarios.php` | Quién puede consultar usuarios, cómo funciona `login.php` y qué guarda `personalizar.php`. |
 | Sergio | `comprar.php` y `misEntradas.php` | De dónde salen el precio, el usuario y las plazas disponibles. También el juego de `juego.php`. |
 
 ## Una demostración entre los cuatro
 
-1. **Iza** entra como administradora y pulsa Gestionar y Nueva actividad. Crea «Concierto UJI» en «Aula Magna», con fecha futura, 10 plazas y precio de 12 €. Comprueba que aparece en el listado. La gestión de esta versión se limita a registrar y listar.
+1. **Izabela** entra como administradora y pulsa Gestionar y Nueva actividad. Crea «Concierto UJI» en «Aula Magna», con fecha futura, 10 plazas y precio de 12 €. Comprueba que aparece en el listado. La gestión de esta versión se limita a registrar y listar.
 2. **Berto** cierra sesión y busca «Aula Magna» en Actividades. Prueba también una fecha que no coincida. Los dos filtros son opcionales. Si están rellenos, tienen que cumplirse los dos. La búsqueda ignora mayúsculas y distingue tildes.
 3. **Sebas** registra una cuenta de prueba con una contraseña de al menos 7 caracteres y un número. Inicia sesión e intenta abrir `portal.php?action=listarUsuarios`. PHP debe denegar el acceso aunque se escriba la dirección a mano. En Preferencias, cambia el tamaño de letra y navega a otra página.
 4. **Sergio** compra dos entradas del concierto. Deben aparecer 24 € en Mis entradas y quedar ocho plazas en la ficha. Recarga el historial y comprueba que la compra no se ha repetido. Entra con otra cuenta y comprueba que no ve esas entradas.

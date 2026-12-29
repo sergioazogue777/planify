@@ -19,7 +19,7 @@ foreach ($compras as $compra) {
         <tr>
             <td>#<?= $c['id'] ?></td>
             <td><a href="portal.php?action=detalleActividad&amp;id=<?= $a['id'] ?>"><?= escaparHTML($a['titulo']) ?></a></td>
-            <td><?= fecha($a['fecha']) ?> · <?= escaparHTML($a['hora']) ?></td>
+            <td><?= fecha($a['fecha']) ?> a las <?= escaparHTML($a['hora']) ?></td>
             <td><?= $c['cantidad'] ?></td>
             <td><?= euros($c['cantidad'] * $c['precioUnitario']) ?></td>
         </tr>

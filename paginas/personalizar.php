@@ -7,7 +7,7 @@
             <option value="grande">Grande</option>
         </select>
     </label>
-    <small>El tamaño se guarda al cambiarlo.</small>
-    <label><input type="checkbox" name="suscrito" <?= $cuenta['suscrito'] ? 'checked' : '' ?>> Recibir noticias por correo (simulado)</label>
+    <small>Se guarda automáticamente.</small>
+    <label><input type="checkbox" name="suscrito" <?= $cuenta['suscrito'] ? 'checked' : '' ?>> Recibir novedades por correo (simulado)</label>
     <button>Guardar suscripción</button>
 </form>

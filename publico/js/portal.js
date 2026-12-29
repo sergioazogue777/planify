@@ -43,7 +43,7 @@ async function cargarGaleria() {
             document.querySelector('#foto').src = a.imagen;
             document.querySelector('#foto').alt = 'Cartel de ' + a.titulo;
             document.querySelector('#titulo').textContent = a.titulo;
-            document.querySelector('#cuando').textContent = fechaCorta(a.fecha) + ' · ' + a.hora + ' h · ' + a.municipio;
+            document.querySelector('#cuando').textContent = fechaCorta(a.fecha) + ' a las ' + a.hora + ' en ' + a.municipio;
             document.querySelector('#ficha').href = 'portal.php?action=detalleActividad&id=' + a.id;
         }
 

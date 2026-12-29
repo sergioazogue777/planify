@@ -68,7 +68,7 @@ if ($pagina === 'personalizar') {
         }
     }
     guardarJSON('usuarios', $usuarios);
-    redirigir('personalizar', 'Suscripción actualizada. No se envían correos reales.');
+    redirigir('personalizar', 'Suscripción actualizada.');
 }
 
 // El administrador da de alta la actividad. El identificador lo asigna PHP.

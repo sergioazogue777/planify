@@ -53,7 +53,6 @@ aside p { margin-top: 0; }
     gap: 20px;
 }
 #foto, .detalle img { width: 100%; }
-.cartel h2 { margin-top: 10px; }
 .controles { margin-top: 20px; }
 .tarjetas { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
 .tarjeta { border: 1px solid #ccc; padding: 10px; color: #222; text-decoration: none; }
