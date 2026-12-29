@@ -1,6 +1,5 @@
 <h1>Nueva actividad</h1>
 <form class="panel formulario" method="post">
-    <?php token() ?>
     <label>Título <input name="titulo" required maxlength="80" value="<?= h(campo('titulo')) ?>"></label>
     <label>Descripción <textarea name="descripcion" rows="3" required><?= h(campo('descripcion')) ?></textarea></label>
     <div class="par">

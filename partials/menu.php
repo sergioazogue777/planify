@@ -18,7 +18,6 @@
         <?php else: ?>
             <span><?= h($_SESSION['nombre']) ?></span>
             <form method="post" action="portal.php">
-                <?php token() ?>
                 <button name="salir" value="si">Salir</button>
             </form>
         <?php endif ?>

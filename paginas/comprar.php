@@ -5,7 +5,6 @@
     <p>La venta está cerrada.</p>
 <?php else: ?>
     <form method="post" class="panel formulario">
-        <?php token() ?>
         <span><?= euros($actividad['precio']) ?> por entrada · <?= $actividad['disponibles'] ?> disponibles</span>
         <label>Cantidad
             <input id="cantidad" name="cantidad" type="number" required min="1" value="1"

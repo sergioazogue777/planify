@@ -1,10 +1,7 @@
 <?php
-require __DIR__ . '/funciones.php';
-session_start();
-// Cada formulario envía el código de su sesión. Se comprueba antes de guardar.
-if (!isset($_SESSION['token'])) {
-    $_SESSION['token'] = bin2hex(random_bytes(16));
-}
+require __DIR__ . '/../funciones.php';
+// Compartimos la sesión entre las páginas del portal.
+session_start(['cookie_samesite' => 'Lax']);
 $rol = $_SESSION['rol'] ?? 'visitante';
 $pagina = texto($_GET['action'] ?? 'home');
 $id = filter_var($_GET['id'] ?? 0, FILTER_VALIDATE_INT);
@@ -49,10 +46,7 @@ try {
     }
 
     if ($pagina !== 'error' && $_SERVER['REQUEST_METHOD'] === 'POST') {
-        if ($_SESSION['token'] !== campo('token')) {
-            throw new Exception('Recarga la página y vuelve a intentarlo.');
-        }
-        require __DIR__ . '/acciones.php';
+        require __DIR__ . '/../acciones.php';
     }
 } catch (Exception $e) {
     $error = $e->getMessage();
@@ -61,8 +55,8 @@ try {
     }
 }
 
-require __DIR__ . '/partials/header.php';
-require __DIR__ . '/partials/menu.php';
+require __DIR__ . '/../partials/header.php';
+require __DIR__ . '/../partials/menu.php';
 ?>
 <div class="contenedor columnas">
     <main id="contenido">
@@ -73,12 +67,12 @@ require __DIR__ . '/partials/menu.php';
             <a href="portal.php">Volver a la portada</a>
         <?php else:
             try {
-                require __DIR__ . "/paginas/$pagina.php";
+                require __DIR__ . "/../paginas/$pagina.php";
             } catch (RuntimeException $e) {
                 echo '<p role="alert" class="error">'.h($e->getMessage()).'</p>';
             }
         endif ?>
     </main>
-    <?php require __DIR__ . '/partials/aside.php' ?>
+    <?php require __DIR__ . '/../partials/aside.php' ?>
 </div>
-<?php require __DIR__ . '/partials/footer.php' ?>
+<?php require __DIR__ . '/../partials/footer.php' ?>

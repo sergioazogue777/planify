@@ -1,6 +1,5 @@
 <h1>Crear cuenta</h1>
 <form class="panel formulario" method="post">
-    <?php token() ?>
     <p>Usa datos ficticios para esta práctica.</p>
     <label>Nombre <input name="nombre" required maxlength="40" value="<?= h(campo('nombre')) ?>"></label>
     <label>Correo <input type="email" name="email" required value="<?= h(campo('email')) ?>"></label>

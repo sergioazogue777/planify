@@ -82,7 +82,3 @@ function ir($pagina, $mensaje) {
     header('Location: portal.php?action=' . $pagina, true, 303);
     exit;
 }
-
-function token() {
-    echo '<input type="hidden" name="token" value="' . h($_SESSION['token']) . '">';
-}

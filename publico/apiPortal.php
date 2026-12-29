@@ -1,5 +1,5 @@
 <?php
-require __DIR__ . '/funciones.php';
+require __DIR__ . '/../funciones.php';
 header('Content-Type: application/json; charset=utf-8');
 
 // Solo hay dos consultas públicas. Los usuarios y las compras son privados.

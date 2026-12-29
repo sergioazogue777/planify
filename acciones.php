@@ -3,45 +3,53 @@
 if (!isset($pagina)) exit;
 
 if (campo('salir') === 'si') {
-    session_unset();
     session_destroy();
-    header('Location: portal.php', true, 303);
+    header('Location: portal.php');
     exit;
 }
 
-// El rol del registro se decide aquí, nunca en el formulario.
-if ($pagina === 'registro' || $pagina === 'login') {
+// El login comprueba el correo y la clave de la misma cuenta.
+if ($pagina === 'login') {
     $usuarios = leer('usuarios');
     $email = strtolower(campo('email'));
     $clave = $_POST['clave'] ?? '';
-    $cuenta = null;
-    foreach ($usuarios as $u) {
-        if ($u['email'] === $email) $cuenta = $u;
-    }
-    if (!is_string($clave) || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
-        throw new Exception('Revisa el correo y la contraseña.');
-    }
-    if ($pagina === 'registro') {
-        if ($cuenta) throw new Exception('Este correo ya está registrado.');
-        if (campo('nombre') === '' || strlen($clave) < 6 || strlen($clave) > 72) {
-            throw new Exception('Escribe tu nombre y una clave de al menos 6 caracteres, con un máximo de 72 bytes.');
+
+    foreach ($usuarios as $usuario) {
+        if ($usuario['email'] === $email && is_string($clave) && password_verify($clave, $usuario['passwordHash'])) {
+            session_regenerate_id(true);
+            $_SESSION['usuarioId'] = $usuario['id'];
+            $_SESSION['nombre'] = $usuario['nombre'];
+            $_SESSION['rol'] = $usuario['rol'];
+            ir('home', 'Hola, '.$usuario['nombre'].'.');
         }
-        $usuarios[] = [
-            'id' => nuevoId($usuarios), 'nombre' => campo('nombre'), 'email' => $email,
-            'passwordHash' => password_hash($clave, PASSWORD_DEFAULT),
-            'rol' => 'usuario', 'suscrito' => isset($_POST['suscrito'])
-        ];
-        guardar('usuarios', $usuarios);
-        ir('login', 'Cuenta creada. Ya puedes entrar.');
     }
-    if (!$cuenta || !password_verify($clave, $cuenta['passwordHash'])) {
-        throw new Exception('El correo o la contraseña no coinciden.');
+    $error = 'El correo o la contraseña no coinciden.';
+}
+
+// El registro siempre crea un usuario normal.
+if ($pagina === 'registro') {
+    $usuarios = leer('usuarios');
+    $email = strtolower(campo('email'));
+    $clave = $_POST['clave'] ?? '';
+
+    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        throw new Exception('Revisa el correo.');
     }
-    session_regenerate_id(true);
-    $_SESSION['usuarioId'] = $cuenta['id'];
-    $_SESSION['nombre'] = $cuenta['nombre'];
-    $_SESSION['rol'] = $cuenta['rol'];
-    ir('home', 'Hola, '.$cuenta['nombre'].'.');
+    if (campo('nombre') === '' || !is_string($clave) || strlen($clave) < 6 || strlen($clave) > 72) {
+        throw new Exception('Escribe tu nombre y una clave de al menos 6 caracteres, con un máximo de 72 bytes.');
+    }
+    foreach ($usuarios as $usuario) {
+        if ($usuario['email'] === $email) {
+            throw new Exception('Este correo ya está registrado.');
+        }
+    }
+    $usuarios[] = [
+        'id' => nuevoId($usuarios), 'nombre' => campo('nombre'), 'email' => $email,
+        'passwordHash' => password_hash($clave, PASSWORD_DEFAULT),
+        'rol' => 'usuario', 'suscrito' => isset($_POST['suscrito'])
+    ];
+    guardar('usuarios', $usuarios);
+    ir('login', 'Cuenta creada. Ya puedes entrar.');
 }
 
 if ($pagina === 'personalizar') {
@@ -97,7 +105,5 @@ if ($pagina === 'comprar') {
         'cantidad' => $cantidad, 'precioUnitario' => $actividad['precio'], 'fechaCompra' => date('Y-m-d H:i')
     ];
     guardar('compras', $compras);
-    // El mismo formulario no puede enviarse dos veces por un doble clic.
-    $_SESSION['token'] = bin2hex(random_bytes(16));
     ir('misEntradas', 'Compra simulada confirmada. Total: '.euros($cantidad * $actividad['precio']));
 }
