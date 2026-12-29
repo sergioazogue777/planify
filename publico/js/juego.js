@@ -11,7 +11,7 @@ let puedeElegir = false;
 function dibujar(visible) {
     ctx.fillStyle = '#000b30';
     ctx.fillRect(0, 0, 600, 160);
-    ctx.font = 'bold 24px Arial';
+    ctx.font = 'bold 24px -apple-system, BlinkMacSystemFont, system-ui, sans-serif';
     ctx.textAlign = 'center';
     for (let i = 1; i <= 3; i++) {
         const x = (i - 1) * 200;
