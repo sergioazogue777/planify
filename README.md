@@ -50,7 +50,7 @@ Para una prueba de compra rápida se puede usar «Jazz en la plaza» con los dat
 - Los archivos de `partials/` son `header.php`, `menu.php`, `aside.php` y `footer.php`. Se incluyen desde PHP para evitar repetir el mismo HTML en todas las páginas. El menú varía según el rol.
 - `paginas/home.php` contiene la galería. Desde el pie se accede a `quienesSomos.php`, `politicaLegal.php` y `cookies.php`. En `publico/css/estilo.css` usamos Grid, Flexbox y reglas para pantallas pequeñas.
 - `acciones.php` procesa los formularios POST. El registro siempre crea un usuario normal. La contraseña se guarda con `password_hash` y se comprueba con `password_verify`. En la sesión guardamos el identificador, nombre y rol.
-- `funciones.php` reúne operaciones que se repiten. Por ejemplo, `leer` convierte un JSON en un array, `buscar` recorre ese array por ID y `h` permite mostrar un texto sin que el navegador lo interprete como HTML.
+- `funciones.php` reúne operaciones que se repiten. Por ejemplo, `leerJSON` convierte un JSON en un array, `buscarPorId` recorre ese array por ID y `escaparHTML` permite mostrar un texto sin que el navegador lo interprete como HTML.
 
 ### Qué se guarda
 
@@ -73,7 +73,7 @@ En `recursos/` hay cuatro listas. `usuarios.json` guarda las cuentas y la prefer
 
 El B1 trata las excepciones. El B2 separa la plantilla de la página. El B3 trabaja con sesiones, roles y datos en JSON. El B4 utiliza Canvas, eventos y preferencias por usuario. El B5 carga datos con Fetch y modifica el DOM.
 
-**¿Cómo funciona el login?** El formulario de `paginas/login.php` envía el correo y la contraseña por POST. En `acciones.php`, el bucle `foreach` recorre las cuentas. Si el correo coincide y `password_verify` acepta la clave, PHP renueva el identificador de sesión y guarda el ID, el nombre y el rol. La función `ir` redirige al inicio y termina la ejecución. Si el bucle acaba sin encontrar una coincidencia, se muestra un error.
+**¿Cómo funciona el login?** El formulario de `paginas/login.php` envía el correo y la contraseña por POST. En `acciones.php`, el bucle `foreach` recorre las cuentas. Si el correo coincide y `password_verify` acepta la clave, PHP renueva el identificador de sesión y guarda el ID, el nombre y el rol. La función `redirigir` redirige al inicio y termina la ejecución. Si el bucle acaba sin encontrar una coincidencia, se muestra un error.
 
 **¿Cómo se cierra la sesión?** El botón Salir envía un formulario. PHP ejecuta `session_destroy()` y vuelve a la portada. En la siguiente petición ya no hay un rol guardado, así que se muestra el menú de visitante.
 

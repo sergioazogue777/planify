@@ -38,7 +38,7 @@ if (!isset($titulos[$pagina])) {
 
 try {
     if ($pagina === 'comprar' || $pagina === 'detalleActividad') {
-        $actividad = buscar(catalogo(), $id);
+        $actividad = buscarPorId(obtenerActividades(), $id);
         if (!$actividad) {
             http_response_code(404);
             $pagina = 'error';
@@ -61,8 +61,8 @@ require __DIR__ . '/../partials/menu.php';
 ?>
 <div class="contenedor columnas">
     <main id="contenido">
-        <?php if ($aviso): ?><p role="status" class="aviso"><?= h($aviso) ?></p><?php endif ?>
-        <?php if ($error): ?><p role="alert" class="error"><?= h($error) ?></p><?php endif ?>
+        <?php if ($aviso): ?><p role="status" class="aviso"><?= escaparHTML($aviso) ?></p><?php endif ?>
+        <?php if ($error): ?><p role="alert" class="error"><?= escaparHTML($error) ?></p><?php endif ?>
         <?php if ($pagina === 'error'): ?>
             <h1>Página no disponible</h1>
             <a href="portal.php">Volver a la portada</a>
@@ -70,7 +70,7 @@ require __DIR__ . '/../partials/menu.php';
             try {
                 require __DIR__ . "/../paginas/$pagina.php";
             } catch (RuntimeException $e) {
-                echo '<p role="alert" class="error">'.h($e->getMessage()).'</p>';
+                echo '<p role="alert" class="error">'.escaparHTML($e->getMessage()).'</p>';
             }
         endif ?>
     </main>

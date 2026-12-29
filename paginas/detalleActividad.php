@@ -1,11 +1,11 @@
 <a class="enlace" href="portal.php?action=actividades">← Volver a actividades</a>
-<h1><?= h($actividad['titulo']) ?></h1>
+<h1><?= escaparHTML($actividad['titulo']) ?></h1>
 <div class="detalle panel">
-    <img src="<?= h($actividad['imagen']) ?>" alt="Cartel de <?= h($actividad['titulo']) ?>">
+    <img src="<?= escaparHTML($actividad['imagen']) ?>" alt="Cartel de <?= escaparHTML($actividad['titulo']) ?>">
     <div>
-        <strong><?= fecha($actividad['fecha']) ?> · <?= h($actividad['hora']) ?> h</strong>
-        <p><?= h($actividad['lugar']) ?>, <?= h($actividad['municipio']) ?></p>
-        <p><?= h($actividad['descripcion']) ?></p>
+        <strong><?= fecha($actividad['fecha']) ?> · <?= escaparHTML($actividad['hora']) ?> h</strong>
+        <p><?= escaparHTML($actividad['lugar']) ?>, <?= escaparHTML($actividad['municipio']) ?></p>
+        <p><?= escaparHTML($actividad['descripcion']) ?></p>
         <p><b><?= euros($actividad['precio']) ?></b> · <?= $actividad['disponibles'] ?> plazas libres</p>
         <?php if ($actividad['pasada']): ?>
             <b>Actividad finalizada</b>

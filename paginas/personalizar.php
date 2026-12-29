@@ -1,4 +1,4 @@
-<?php $cuenta = buscar(leer('usuarios'), $_SESSION['usuarioId']); ?>
+<?php $cuenta = buscarPorId(leerJSON('usuarios'), $_SESSION['usuarioId']); ?>
 <h1>Preferencias</h1>
 <form class="panel formulario" method="post">
     <label>Tamaño de letra en este navegador

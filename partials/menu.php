@@ -16,7 +16,7 @@
             <a href="portal.php?action=login">Entrar</a>
             <a class="boton" href="portal.php?action=registro">Crear cuenta</a>
         <?php else: ?>
-            <span><?= h($_SESSION['nombre']) ?></span>
+            <span><?= escaparHTML($_SESSION['nombre']) ?></span>
             <form method="post" action="portal.php">
                 <button name="salir" value="si">Salir</button>
             </form>

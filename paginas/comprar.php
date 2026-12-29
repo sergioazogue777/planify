@@ -1,6 +1,6 @@
 <h1>Comprar entradas</h1>
-<h2><?= h($actividad['titulo']) ?></h2>
-<p><?= fecha($actividad['fecha']) ?> a las <?= h($actividad['hora']) ?> · <?= h($actividad['lugar']) ?></p>
+<h2><?= escaparHTML($actividad['titulo']) ?></h2>
+<p><?= fecha($actividad['fecha']) ?> a las <?= escaparHTML($actividad['hora']) ?> · <?= escaparHTML($actividad['lugar']) ?></p>
 <?php if ($actividad['pasada'] || !$actividad['disponibles']): ?>
     <p>La venta está cerrada.</p>
 <?php else: ?>

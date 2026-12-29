@@ -6,10 +6,10 @@ header('Content-Type: application/json; charset=utf-8');
 try {
     switch ($_GET['action'] ?? '') {
         case 'noticias':
-            echo json_encode(leer('noticias'));
+            echo json_encode(leerJSON('noticias'));
             break;
         case 'actividades':
-            echo json_encode(catalogo());
+            echo json_encode(obtenerActividades());
             break;
         default:
             http_response_code(400);

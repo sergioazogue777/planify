@@ -1,6 +1,6 @@
 <?php
-$compras = leer('compras');
-$actividades = leer('actividades');
+$compras = leerJSON('compras');
+$actividades = leerJSON('actividades');
 $propias = [];
 foreach ($compras as $compra) {
     if ($compra['usuarioId'] === $_SESSION['usuarioId']) $propias[] = $compra;
@@ -15,11 +15,11 @@ foreach ($compras as $compra) {
     <thead><tr><th>Compra</th><th>Actividad</th><th>Fecha del evento</th><th>Cantidad</th><th>Total</th></tr></thead>
     <tbody>
     <?php foreach (array_reverse($propias) as $c):
-        $a = buscar($actividades, $c['actividadId']); ?>
+        $a = buscarPorId($actividades, $c['actividadId']); ?>
         <tr>
             <td>#<?= $c['id'] ?></td>
-            <td><a href="portal.php?action=detalleActividad&amp;id=<?= $a['id'] ?>"><?= h($a['titulo']) ?></a></td>
-            <td><?= fecha($a['fecha']) ?> · <?= h($a['hora']) ?></td>
+            <td><a href="portal.php?action=detalleActividad&amp;id=<?= $a['id'] ?>"><?= escaparHTML($a['titulo']) ?></a></td>
+            <td><?= fecha($a['fecha']) ?> · <?= escaparHTML($a['hora']) ?></td>
             <td><?= $c['cantidad'] ?></td>
             <td><?= euros($c['cantidad'] * $c['precioUnitario']) ?></td>
         </tr>

@@ -2,7 +2,7 @@
 date_default_timezone_set('Europe/Madrid');
 
 // Solo pasamos nombres de fichero escritos por nosotros, nunca una ruta de la URL.
-function leer($nombre) {
+function leerJSON($nombre) {
     $ruta = __DIR__ . "/recursos/$nombre.json";
     if (!is_readable($ruta)) {
         throw new RuntimeException("No se puede abrir el fichero de $nombre.");
@@ -15,7 +15,7 @@ function leer($nombre) {
     return $datos;
 }
 
-function guardar($nombre, $datos) {
+function guardarJSON($nombre, $datos) {
     // Guardamos la lista completa, incluidos los cambios del formulario.
     $ruta = __DIR__ . "/recursos/$nombre.json";
     if (!is_writable($ruta)) {
@@ -36,14 +36,14 @@ function nuevoId($lista) {
     return $mayor + 1;
 }
 
-function buscar($lista, $id) {
+function buscarPorId($lista, $id) {
     foreach ($lista as $fila) {
         if ($fila['id'] === $id) return $fila;
     }
     return null;
 }
 
-function vendidas($id, $compras) {
+function contarEntradasVendidas($id, $compras) {
     $total = 0;
     foreach ($compras as $compra) {
         if ($compra['actividadId'] === $id) $total += $compra['cantidad'];
@@ -52,11 +52,11 @@ function vendidas($id, $compras) {
 }
 
 // El aforo se guarda una vez. Las plazas libres se recalculan en cada consulta.
-function catalogo() {
-    $lista = leer('actividades');
-    $compras = leer('compras');
+function obtenerActividades() {
+    $lista = leerJSON('actividades');
+    $compras = leerJSON('compras');
     foreach ($lista as $i => $a) {
-        $lista[$i]['disponibles'] = $a['aforo'] - vendidas($a['id'], $compras);
+        $lista[$i]['disponibles'] = $a['aforo'] - contarEntradasVendidas($a['id'], $compras);
         $lista[$i]['pasada'] = $a['fecha'].' '.$a['hora'] <= date('Y-m-d H:i');
     }
     return $lista;
@@ -66,12 +66,12 @@ function texto($valor) {
     return is_string($valor) ? trim($valor) : '';
 }
 
-function campo($nombre) {
+function obtenerCampo($nombre) {
     return texto($_POST[$nombre] ?? '');
 }
 
 // Escapamos los textos antes de ponerlos en el HTML.
-function h($valor) {
+function escaparHTML($valor) {
     return htmlspecialchars((string)$valor, ENT_QUOTES, 'UTF-8');
 }
 
@@ -83,7 +83,7 @@ function fecha($dia) {
     return date('d/m/Y', strtotime($dia));
 }
 
-function ir($pagina, $mensaje) {
+function redirigir($pagina, $mensaje) {
     // Tras un POST redirigimos para que al recargar no se repita la compra o el alta.
     $_SESSION['aviso'] = $mensaje;
     header('Location: portal.php?action=' . $pagina, true, 303);

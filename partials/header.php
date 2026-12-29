@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title><?= h($titulos[$pagina] ?? 'Aviso') ?> | Planify</title>
+    <title><?= escaparHTML($titulos[$pagina] ?? 'Aviso') ?> | Planify</title>
     <link rel="stylesheet" href="css/estilo.css">
     <script defer src="js/portal.js"></script>
     <script defer src="js/personalizar.js"></script>
