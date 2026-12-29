@@ -28,6 +28,7 @@ function nuevaRonda() {
     correcta = 1 + Math.floor(Math.random() * 3);
     estadoJuego.textContent = 'Ronda ' + ronda + ' de 5. Memoriza la taquilla. Puntos: ' + puntos;
     dibujar(true);
+    // Solo dejamos elegir cuando la entrada ya se ha ocultado.
     setTimeout(function () {
         dibujar(false);
         puedeElegir = true;

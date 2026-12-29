@@ -48,6 +48,7 @@ async function buscarActividades() {
 }
 
 buscador.addEventListener('submit', function (evento) {
+    // Evitamos que el navegador recargue la página porque actualizamos la lista con Fetch.
     evento.preventDefault();
     buscarActividades();
 });

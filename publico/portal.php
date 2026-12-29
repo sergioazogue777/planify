@@ -1,7 +1,7 @@
 <?php
 require __DIR__ . '/../funciones.php';
 // Compartimos la sesión entre las páginas del portal.
-session_start(['cookie_samesite' => 'Lax']);
+session_start();
 $rol = $_SESSION['rol'] ?? 'visitante';
 $pagina = texto($_GET['action'] ?? 'home');
 $id = filter_var($_GET['id'] ?? 0, FILTER_VALIDATE_INT);
@@ -18,6 +18,7 @@ $titulos = [
     'listarUsuarios' => 'Usuarios', 'personalizar' => 'Preferencias',
     'quienesSomos' => 'Quiénes somos', 'politicaLegal' => 'Aviso legal', 'cookies' => 'Cookies'
 ];
+// Comprobamos el rol aunque alguien escriba la dirección a mano.
 $privadas = [
     'gestionarActividades' => 'admin', 'formularioActividad' => 'admin', 'listarUsuarios' => 'admin',
     'comprar' => 'usuario', 'misEntradas' => 'usuario', 'registro' => 'visitante', 'login' => 'visitante'

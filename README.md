@@ -36,7 +36,7 @@ Cada integrante necesita un formulario y un listado. Conviene que cada uno sepa 
 
 1. **Iza** entra como administradora y pulsa Gestionar y Nueva actividad. Crea «Concierto UJI» en «Aula Magna», con fecha futura, 10 plazas y precio de 12 €. Comprueba que aparece en el listado. La gestión de esta versión se limita a registrar y listar.
 2. **Berto** cierra sesión y busca «Aula Magna» en Actividades. Prueba también una fecha que no coincida. Los dos filtros son opcionales. Si están rellenos, tienen que cumplirse los dos. La búsqueda ignora mayúsculas y distingue tildes.
-3. **Sebas** registra una cuenta de prueba e inicia sesión. Intenta abrir `portal.php?action=listarUsuarios`. PHP debe denegar el acceso aunque se escriba la dirección a mano. En Preferencias, cambia el tamaño de letra y navega a otra página.
+3. **Sebas** registra una cuenta de prueba con una contraseña de al menos 7 caracteres y un número. Inicia sesión e intenta abrir `portal.php?action=listarUsuarios`. PHP debe denegar el acceso aunque se escriba la dirección a mano. En Preferencias, cambia el tamaño de letra y navega a otra página.
 4. **Sergio** compra dos entradas del concierto. Deben aparecer 24 € en Mis entradas y quedar ocho plazas en la ficha. Recarga el historial y comprueba que la compra no se ha repetido. Entra con otra cuenta y comprueba que no ve esas entradas.
 
 Para una prueba de compra rápida se puede usar «Jazz en la plaza» con los datos iniciales. También hay una actividad gratuita y otra agotada.
@@ -55,6 +55,8 @@ Para una prueba de compra rápida se puede usar «Jazz en la plaza» con los dat
 ### Qué se guarda
 
 En `recursos/` hay cuatro listas. `usuarios.json` guarda las cuentas y la preferencia de suscripción. `actividades.json` guarda los eventos y su aforo. `compras.json` relaciona cada usuario con una actividad y una cantidad. `noticias.json` contiene el texto del lateral.
+
+**¿Cómo guardamos los cambios?** Leemos el JSON como un array de PHP, añadimos o modificamos un elemento y escribimos la lista completa en el mismo fichero. Para la demo hacemos las pruebas de una en una.
 
 **¿Por qué no se modifica el aforo al comprar?** El aforo indica cuánta gente cabe. Para saber cuántas plazas quedan, recorremos las compras de esa actividad y restamos las entradas vendidas. Así cada venta se guarda en un único fichero.
 

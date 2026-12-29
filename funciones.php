@@ -3,8 +3,12 @@ date_default_timezone_set('Europe/Madrid');
 
 // Solo pasamos nombres de fichero escritos por nosotros, nunca una ruta de la URL.
 function leer($nombre) {
-    $texto = @file_get_contents(__DIR__ . "/recursos/$nombre.json");
-    $datos = json_decode($texto, true);
+    $ruta = __DIR__ . "/recursos/$nombre.json";
+    if (!is_readable($ruta)) {
+        throw new RuntimeException("No se puede abrir el fichero de $nombre.");
+    }
+    // Con true obtenemos un array y podemos recorrerlo con foreach.
+    $datos = json_decode(file_get_contents($ruta), true);
     if (!is_array($datos)) {
         throw new RuntimeException("No se han podido leer los datos de $nombre.");
     }
@@ -12,12 +16,14 @@ function leer($nombre) {
 }
 
 function guardar($nombre, $datos) {
-    // Preparamos el fichero completo antes de sustituir el original.
+    // Guardamos la lista completa, incluidos los cambios del formulario.
     $ruta = __DIR__ . "/recursos/$nombre.json";
+    if (!is_writable($ruta)) {
+        throw new RuntimeException("No se puede escribir en $nombre.json.");
+    }
     $json = json_encode($datos, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);
-    if ($json === false || @file_put_contents("$ruta.tmp", $json) !== strlen($json)
-        || !@rename("$ruta.tmp", $ruta)) {
-        throw new RuntimeException('No se pudo guardar. Revisa los permisos de la carpeta recursos.');
+    if ($json === false || file_put_contents($ruta, $json) !== strlen($json)) {
+        throw new RuntimeException("No se han podido guardar los datos de $nombre.");
     }
 }
 
@@ -78,6 +84,7 @@ function fecha($dia) {
 }
 
 function ir($pagina, $mensaje) {
+    // Tras un POST redirigimos para que al recargar no se repita la compra o el alta.
     $_SESSION['aviso'] = $mensaje;
     header('Location: portal.php?action=' . $pagina, true, 303);
     exit;

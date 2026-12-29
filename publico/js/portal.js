@@ -61,6 +61,7 @@ async function cargarGaleria() {
             pausada = !pausada;
             pausa.textContent = pausada ? 'Reproducir' : 'Pausar';
         });
+        // Ya tenemos la lista. Cada cinco segundos cambiamos el cartel sin volver a pedirla.
         setInterval(function () {
             if (!pausada) siguiente();
         }, 5000);

@@ -16,6 +16,7 @@ if ($pagina === 'login') {
 
     foreach ($usuarios as $usuario) {
         if ($usuario['email'] === $email && is_string($clave) && password_verify($clave, $usuario['passwordHash'])) {
+            // Al entrar renovamos la sesión y copiamos el rol de la cuenta.
             session_regenerate_id(true);
             $_SESSION['usuarioId'] = $usuario['id'];
             $_SESSION['nombre'] = $usuario['nombre'];
@@ -35,8 +36,15 @@ if ($pagina === 'registro') {
     if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
         throw new Exception('Revisa el correo.');
     }
-    if (campo('nombre') === '' || !is_string($clave) || strlen($clave) < 6 || strlen($clave) > 72) {
-        throw new Exception('Escribe tu nombre y una clave de al menos 6 caracteres, con un máximo de 72 bytes.');
+    if (campo('nombre') === '') {
+        throw new Exception('Escribe tu nombre.');
+    }
+    // La u permite contar una letra con tilde como un solo carácter.
+    if (!is_string($clave) || !preg_match('/.{7}/u', $clave) || !preg_match('/[0-9]/', $clave)) {
+        throw new Exception('La contraseña debe tener al menos 7 caracteres y un número.');
+    }
+    if (strlen($clave) > 72) {
+        throw new Exception('La contraseña supera el máximo de 72 bytes.');
     }
     foreach ($usuarios as $usuario) {
         if ($usuario['email'] === $email) {
@@ -93,7 +101,7 @@ if ($pagina === 'formularioActividad') {
 }
 
 if ($pagina === 'comprar') {
-    // Volvemos a comprobar las plazas y el precio aunque ya aparezcan en pantalla.
+    // El formulario solo envía la cantidad. El precio sale del catálogo y el usuario de la sesión.
     $cantidad = filter_var(campo('cantidad'), FILTER_VALIDATE_INT);
     if ($actividad['pasada']) throw new Exception('Actividad no disponible.');
     if ($cantidad === false || $cantidad < 1 || $cantidad > $actividad['disponibles']) {
