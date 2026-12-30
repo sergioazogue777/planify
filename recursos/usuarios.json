@@ -1,7 +1,7 @@
 [
     {
         "id": 1,
-        "nombre": "Andrea",
+        "nombre": "Sergio",
         "email": "admin@planify.test",
         "passwordHash": "$2y$12$GnF7z.4jxo2LoO1r.dWuCeOfh96qYvYoP5\/SlS11ZvNU134a1Ec.i",
         "rol": "admin",
@@ -9,10 +9,18 @@
     },
     {
         "id": 2,
-        "nombre": "Alex",
+        "nombre": "Sergio",
         "email": "usuario@planify.test",
         "passwordHash": "$2y$12$ntztvmr0MYCZR93keAM9vOG1vtBQ1\/wOV6fTnEakXl1nQ9pyerNkK",
         "rol": "usuario",
         "suscrito": false
+    },
+    {
+        "id": 3,
+        "nombre": "Sergio",
+        "email": "sergio@uji.es",
+        "passwordHash": "$2y$12$s9gaiaEJNtPgEB.g04O4m.G8V0g1Y6vhP4GPwWl\/Q0HnOL74NWz1e",
+        "rol": "usuario",
+        "suscrito": true
     }
 ]

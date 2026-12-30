@@ -1,1 +1,18 @@
-[]
+[
+    {
+        "id": 1,
+        "usuarioId": 3,
+        "actividadId": 2,
+        "cantidad": 1,
+        "precioUnitario": 15,
+        "fechaCompra": "2026-12-29 20:13"
+    },
+    {
+        "id": 2,
+        "usuarioId": 3,
+        "actividadId": 2,
+        "cantidad": 2,
+        "precioUnitario": 15,
+        "fechaCompra": "2026-12-29 20:13"
+    }
+]
